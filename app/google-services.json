@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "506039169689",
+    "project_id": "cineapp-93ca2",
+    "storage_bucket": "cineapp-93ca2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:506039169689:android:c4623bdff99ca2d292be08",
+        "android_client_info": {
+          "package_name": "com.example.cineapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTet8q0bLuMwQiNbRycIUeX56LPB5kFFA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
