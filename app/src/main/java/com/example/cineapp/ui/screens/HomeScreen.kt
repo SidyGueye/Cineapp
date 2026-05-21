@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.zIndex
+import com.example.cineapp.R
 import com.example.cineapp.viewmodel.AuthViewModel
 
 @RequiresApi(Build.VERSION_CODES.O)
@@ -32,6 +33,8 @@ fun HomeScreen(
     onMovieClick: (Movie) -> Unit
 ) {
     LaunchedEffect(Unit) { movieViewModel.fetchAll() }
+
+
 
     val nowPlaying by movieViewModel.nowPlaying.collectAsState()
     val comingSoon by movieViewModel.comingSoon.collectAsState()
@@ -67,22 +70,28 @@ fun HomeScreen(
                 .fillMaxSize()
                 //.offset(y = (-30).dp)
                 .aspectRatio(0.44f)
+                /*
                 .background(
                     brush = Brush.verticalGradient(
-                        colors = listOf(Color.LightGray, Color.White)
+                        colors = listOf(Color.White, Color.Black)
                     )
-                )
+                )*/
+                .background(Color.White)
+
                 .zIndex(-1f)
         ) {
             item {
                 FeaturedMovieBanner(
                     movie = latestMovie,
                     onBannerClick = { onMovieClick(it) },
-                    onReserveClick = { latestMovie?.let { onMovieClick(it) } },
-
+                    onReserveClick = {
+                        latestMovie?.let {
+                            navController.navigate("showtime_list/${it.id}")
+                        }
+                    }
                 )
-
             }
+
 
             item {
                 SectionTitle("Tendance", Modifier.padding(16.dp), MaterialTheme.typography.headlineSmall.fontSize, FontWeight.Bold)
@@ -104,7 +113,10 @@ fun HomeScreen(
                 MovieCarousel(movies = comingSoon, onMovieClick = onMovieClick)
 
             }*/
- 
+
+            item {
+                Spacer(modifier = Modifier.height(96.dp))
+            }
 
 
         }
@@ -112,9 +124,10 @@ fun HomeScreen(
         TransparentSearchBar(
 
             navController = navController,
-            onSearchClicked = { },
+            logoResId = R.drawable.logo_light_transparent,
             modifier = Modifier
-                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .height(64.dp)
                 //.systemBarsPadding()
 
         )

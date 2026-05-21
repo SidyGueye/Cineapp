@@ -35,12 +35,12 @@ class MovieViewModel : ViewModel() {
     private fun fetchNowPlaying() {
         viewModelScope.launch {
             try {
-                Log.d("MovieViewModel", "⏳ Chargement des films 'À l'affiche'...")
+                Log.d("MovieViewModel", " Chargement des films 'À l'affiche'...")
                 val response = RetrofitClient.api.getNowPlaying(apiKey)
                 _nowPlaying.value = response.results
-                Log.d("MovieViewModel", "✅ 'À l'affiche' récupérés (${response.results.size} films)")
+                Log.d("MovieViewModel", " 'À l'affiche' récupérés (${response.results.size} films)")
             } catch (e: Exception) {
-                Log.e("MovieViewModel", "❌ Erreur récupération 'À l'affiche'", e)
+                Log.e("MovieViewModel", " Erreur récupération 'À l'affiche'", e)
             }
         }
     }
@@ -48,12 +48,12 @@ class MovieViewModel : ViewModel() {
     private fun fetchComingSoon() {
         viewModelScope.launch {
             try {
-                Log.d("MovieViewModel", "⏳ Chargement des films 'À venir'...")
+                Log.d("MovieViewModel", " Chargement des films 'À venir'...")
                 val response = RetrofitClient.api.getComingSoon(apiKey)
                 _comingSoon.value = response.results
-                Log.d("MovieViewModel", "✅ 'À venir' récupérés (${response.results.size} films)")
+                Log.d("MovieViewModel", " 'À venir' récupérés (${response.results.size} films)")
             } catch (e: Exception) {
-                Log.e("MovieViewModel", "❌ Erreur récupération 'À venir'", e)
+                Log.e("MovieViewModel", " Erreur récupération 'À venir'", e)
             }
         }
     }
@@ -61,13 +61,33 @@ class MovieViewModel : ViewModel() {
     private fun fetchTrending() {
         viewModelScope.launch {
             try {
-                Log.d("MovieViewModel", "⏳ Chargement des films 'Tendances'...")
+                Log.d("MovieViewModel", " Chargement des films 'Tendances'...")
                 val response = RetrofitClient.api.getTrendingMovies(apiKey)
                 _trending.value = response.results
-                Log.d("MovieViewModel", "✅ 'Tendances' récupérés (${response.results.size} films)")
+                Log.d("MovieViewModel", " 'Tendances' récupérés (${response.results.size} films)")
             } catch (e: Exception) {
-                Log.e("MovieViewModel", "❌ Erreur récupération 'Tendances'", e)
+                Log.e("MovieViewModel", " Erreur récupération 'Tendances'", e)
             }
         }
     }
+
+    suspend fun getMovieTitleById(id: Int): String {
+        return try {
+            val movie = RetrofitClient.api.getMovieDetails(id, apiKey)
+            movie.title
+        } catch (e: Exception) {
+            "Titre inconnu"
+        }
+    }
+
+    suspend fun getMovieRuntimeById(movieId: Int): Int {
+        return try {
+            val response = RetrofitClient.api.getMovieDetails(movieId, apiKey)
+            response.runtime ?: 120 // valeur par défaut si null
+        } catch (e: Exception) {
+            120 // fallback en cas d’erreur
+        }
+    }
+
+
 }

@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.cineapp.data.SupabaseClient.supabase
 import com.example.cineapp.model.Showtime
-import com.example.cineapp.model.ShowtimeInsert
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.query.FilterOperator
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,7 +22,7 @@ class ShowtimeViewModel : ViewModel() {
 
     private val _error = MutableStateFlow<String?>(null)
     val error: StateFlow<String?> = _error
-
+/*
     fun generateTemporaryShowtimes(movieId: Int) {
         val randomDates = List(3) {
             val day = Random.nextInt(1, 8)
@@ -58,7 +57,7 @@ class ShowtimeViewModel : ViewModel() {
             }
         }
     }
-
+*/
     fun fetchReservedShowtimes(userId: String) {
         viewModelScope.launch {
             try {
@@ -71,7 +70,9 @@ class ShowtimeViewModel : ViewModel() {
                         id = obj["id"]?.jsonPrimitive?.content ?: "",
                         movieId = obj["movie_id"]?.jsonPrimitive?.int ?: 0,
                         date = obj["date"]?.jsonPrimitive?.content ?: "",
-                        time = obj["time"]?.jsonPrimitive?.content ?: ""
+                        time = obj["time"]?.jsonPrimitive?.content ?: "",
+                        seat = obj["seat"]?.jsonPrimitive?.content ?: ""
+
                     )
                 } ?: emptyList()
 
@@ -79,6 +80,20 @@ class ShowtimeViewModel : ViewModel() {
 
             } catch (e: Exception) {
                 _error.value = "Erreur lors du chargement des séances : ${e.message}"
+            }
+        }
+    }
+
+    fun deleteReservation(showtimeId: String, onSuccess: () -> Unit, onError: (String) -> Unit) {
+        viewModelScope.launch {
+            try {
+                supabase.postgrest["showtimes"]
+                    .delete {
+                        filter("id", FilterOperator.EQ, showtimeId)
+                    }
+                onSuccess()
+            } catch (e: Exception) {
+                onError("Erreur lors de la suppression : ${e.message}")
             }
         }
     }

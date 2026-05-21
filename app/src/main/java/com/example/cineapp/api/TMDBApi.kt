@@ -6,6 +6,7 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 import com.example.cineapp.model.VideoResponse
 import com.example.cineapp.model.CreditsResponse
+import com.example.cineapp.model.Movie
 
 
 interface TMDBApi {
@@ -39,5 +40,11 @@ interface TMDBApi {
         @Query("api_key") apiKey: String,
         @Query("language") language: String = "fr-FR"
     ): MovieResponse
+
+    @GET("movie/{movie_id}")
+    suspend fun getMovieDetails(
+        @Path("movie_id") movieId: Int,
+        @Query("api_key") apiKey: String
+    ): Movie
 
 }

@@ -1,11 +1,10 @@
 package com.example.cineapp.ui.components
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -21,9 +20,9 @@ import com.example.cineapp.viewmodel.AuthViewModel
 @Composable
 fun TransparentSearchBar(
     navController: NavController,
-    onSearchClicked: () -> Unit,
     modifier: Modifier = Modifier,
-    authViewModel: AuthViewModel = viewModel() // ✅ ViewModel injecté proprement
+    authViewModel: AuthViewModel = viewModel(),
+    logoResId: Int = R.drawable.logo_light_transparent,
 ) {
     val isAuthenticated by authViewModel.isAuthenticated.collectAsState()
 
@@ -36,15 +35,11 @@ fun TransparentSearchBar(
         Box(
             modifier = Modifier
                 .padding(start = 12.dp)
-                .size(200.dp)
-                .background(
-                    Color.Black.copy(alpha = 0.08f),
-                    shape = RoundedCornerShape(12.dp)
-                ),
+                .size(200.dp),
             contentAlignment = Alignment.Center
         ) {
             Image(
-                painter = painterResource(id = R.drawable.logo_light_transparent),
+                painter = painterResource(id = logoResId),
                 contentDescription = "Logo",
                 modifier = Modifier.height(36.dp)
             )
@@ -52,6 +47,7 @@ fun TransparentSearchBar(
 
         Spacer(modifier = Modifier.weight(1f))
 
+        // Icône Profil
         IconButton(
             onClick = {
                 if (isAuthenticated) {
@@ -61,17 +57,31 @@ fun TransparentSearchBar(
                 }
             },
             modifier = Modifier
-                .padding(end = 12.dp)
+                .padding(end = 8.dp)
                 .size(42.dp)
-                .background(
-                    Color(0xFFE0E0E0).copy(alpha = 0.5f),
-                    shape = RoundedCornerShape(12.dp)
-                )
         ) {
             Icon(
                 imageVector = Icons.Default.AccountCircle,
                 contentDescription = "Mon compte",
-                tint = Color.White
+                tint = Color.Gray,
+                modifier = Modifier.size(60.dp)
+            )
+        }
+
+        // Icône Recherche avec navigation directe
+        IconButton(
+            onClick = {
+                navController.navigate("search")
+            },
+            modifier = Modifier
+                .padding(end = 12.dp)
+                .size(42.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.Search,
+                contentDescription = "Rechercher",
+                tint = Color.Gray,
+                modifier = Modifier.size(32.dp)
             )
         }
     }

@@ -11,5 +11,6 @@ data class Movie(
     val vote_count: Int,
     val popularity: Double,
     val original_language: String,
-    val original_title: String
+    val original_title: String,
+    val runtime: Int? = null
 )
